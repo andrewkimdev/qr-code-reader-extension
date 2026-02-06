@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Manual Decode Tool -->
+  <section class="section">
+    <h2 class="section-title">Decode QR Code</h2>
+    <div id="drop-zone" class="drop-zone" tabindex="0">
+      <div class="drop-zone-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="3" height="3"/>
+          <rect x="18" y="18" width="3" height="3"/>
+          <rect x="18" y="14" width="3" height="1.5"/>
+          <rect x="14" y="18" width="1.5" height="3"/>
+        </svg>
+      </div>
+      <p class="drop-zone-text">Drop, paste, or upload a QR code image</p>
+      <p class="drop-zone-hint">Ctrl+V / Cmd+V to paste from clipboard</p>
+      <input type="file" id="file-input" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
+      <button id="upload-btn" class="btn btn-sm">Choose File</button>
+    </div>
+    <div id="manual-result" class="result-card" hidden></div>
+  </section>
+
+  <!-- Current Page Results -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Current Page</h2>
+      <label class="toggle">
+        <input type="checkbox" id="auto-scan-toggle">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Auto-scan</span>
+      </label>
+    </div>
+    <div id="page-status" class="status-line">Checking...</div>
+    <div id="page-results" class="results-list"></div>
+  </section>
+
+  <!-- History Link -->
+  <section class="section section-footer">
+    <a href="#" id="history-link" class="link">View decode history &rarr;</a>
+    <span class="separator">|</span>
+    <a href="#" id="options-link" class="link">Settings</a>
+  </section>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code History — QR Code Detector</title>
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Decode History</h1>
+      <div class="header-actions">
+        <input type="search" id="search-input" class="search-input" placeholder="Search decoded content...">
+        <button id="clear-all-btn" class="btn btn-danger">Clear All</button>
+      </div>
+    </header>
+
+    <div id="history-list" class="history-list">
+      <p class="empty-state">Loading...</p>
+    </div>
+  </div>
+
+  <script src="history.js" type="module"></script>
+</body>
+</html>

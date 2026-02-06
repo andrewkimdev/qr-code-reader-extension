@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — QR Code Detector</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>QR Code Detector Settings</h1>
+    </header>
+
+    <form id="settings-form">
+      <!-- Auto-scan -->
+      <div class="field">
+        <label class="field-label">
+          <input type="checkbox" id="auto-scan" checked>
+          <span>Auto-scan pages for QR codes</span>
+        </label>
+        <p class="field-help">When enabled, the extension automatically scans images on every page you visit.</p>
+      </div>
+
+      <!-- Safe Browsing API Key -->
+      <div class="field">
+        <label class="field-label" for="api-key">Google Safe Browsing API Key</label>
+        <input type="text" id="api-key" class="text-input" placeholder="Enter your API key">
+        <p class="field-help">
+          Required for URL safety checking.
+          <a href="https://developers.google.com/safe-browsing/v4/get-started" target="_blank" rel="noopener">
+            Get a free API key
+          </a>
+        </p>
+      </div>
+
+      <!-- Max images per scan -->
+      <div class="field">
+        <label class="field-label" for="max-images">Max images to auto-scan per page</label>
+        <div class="range-field">
+          <input type="range" id="max-images" min="10" max="100" step="10" value="20">
+          <span id="max-images-value" class="range-value">20</span>
+        </div>
+        <p class="field-help">Higher values scan more images but may slow down page loading.</p>
+      </div>
+
+      <!-- History limit -->
+      <div class="field">
+        <label class="field-label" for="history-limit">History entries to keep</label>
+        <div class="range-field">
+          <input type="range" id="history-limit" min="10" max="200" step="10" value="50">
+          <span id="history-limit-value" class="range-value">50</span>
+        </div>
+      </div>
+
+      <!-- Keyboard shortcuts -->
+      <div class="field">
+        <label class="field-label">Keyboard Shortcuts</label>
+        <div class="shortcut-display">
+          <kbd>Alt+Q</kbd> — Scan page for QR codes
+        </div>
+        <p class="field-help">
+          <a href="chrome://extensions/shortcuts" id="shortcuts-link">Customize shortcuts</a>
+          (copy and paste this URL into your address bar)
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+    </form>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

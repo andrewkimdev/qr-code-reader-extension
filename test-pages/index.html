@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Detector — Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #333;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 24px; margin-bottom: 8px; color: #555; }
+    p { color: #666; margin-bottom: 12px; }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .test-item {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .test-item img {
+      max-width: 100%;
+      height: auto;
+    }
+    .test-item canvas {
+      border: 1px solid #ddd;
+    }
+    .test-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 8px;
+    }
+    .small-img {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>QR Code Detector — Test Page</h1>
+  <p>This page contains various QR code images for testing the extension.
+     QR codes are generated as inline SVG data URIs using a canvas.</p>
+
+  <h2>URL QR Codes</h2>
+  <p>These should be detected and show URL safety indicators.</p>
+  <div class="test-grid">
+    <div class="test-item">
+      <canvas id="qr-url-1" width="200" height="200"></canvas>
+      <div class="test-label">https://example.com</div>
+    </div>
+    <div class="test-item">
+      <canvas id="qr-url-2" width="200" height="200"></canvas>
+      <div class="test-label">https://google.com</div>
+    </div>
+  </div>
+
+  <h2>Text QR Codes</h2>
+  <div class="test-grid">
+    <div class="test-item">
+      <canvas id="qr-text-1" width="200" height="200"></canvas>
+      <div class="test-label">Plain text content</div>
+    </div>
+  </div>
+
+  <h2>Edge Cases</h2>
+  <div class="test-grid">
+    <div class="test-item">
+      <img class="small-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Tiny 1x1 image">
+      <div class="test-label">Too small (1x1) — should be skipped</div>
+    </div>
+    <div class="test-item">
+      <div id="bg-image-test" style="width:200px;height:200px;background-color:#f0f0f0;margin:0 auto;">
+        <span style="font-size:11px;color:#999;">Background image test area</span>
+      </div>
+      <div class="test-label">CSS background-image (if set)</div>
+    </div>
+  </div>
+
+  <h2>Dynamically Added Image</h2>
+  <p>Click the button to add a QR code image dynamically (tests MutationObserver).</p>
+  <button id="add-dynamic" style="padding:8px 16px;cursor:pointer;">Add QR Image</button>
+  <div id="dynamic-container" class="test-grid"></div>
+
+  <script>
+    // Simple QR code generator using canvas
+    // This creates a minimal QR-like pattern (not a real QR code, but useful for visual testing)
+    // For actual QR testing, you'd use a real QR code image
+
+    function drawTestPattern(canvasId, label) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+
+      // White background
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw a simple pattern (not a real QR code)
+      ctx.fillStyle = 'black';
+      const cellSize = size / 25;
+
+      // Finder patterns (top-left, top-right, bottom-left)
+      function drawFinder(x, y) {
+        ctx.fillRect(x, y, cellSize * 7, cellSize * 7);
+        ctx.fillStyle = 'white';
+        ctx.fillRect(x + cellSize, y + cellSize, cellSize * 5, cellSize * 5);
+        ctx.fillStyle = 'black';
+        ctx.fillRect(x + cellSize * 2, y + cellSize * 2, cellSize * 3, cellSize * 3);
+        ctx.fillStyle = 'black';
+      }
+
+      drawFinder(0, 0);
+      drawFinder(size - cellSize * 7, 0);
+      drawFinder(0, size - cellSize * 7);
+
+      // Add label text
+      ctx.fillStyle = '#999';
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, size / 2, size - 4);
+    }
+
+    drawTestPattern('qr-url-1', 'Test: URL QR');
+    drawTestPattern('qr-url-2', 'Test: URL QR 2');
+    drawTestPattern('qr-text-1', 'Test: Text QR');
+
+    // Dynamic image button
+    document.getElementById('add-dynamic').addEventListener('click', () => {
+      const container = document.getElementById('dynamic-container');
+      const item = document.createElement('div');
+      item.className = 'test-item';
+      const canvas = document.createElement('canvas');
+      canvas.width = 200;
+      canvas.height = 200;
+      canvas.id = 'qr-dynamic-' + Date.now();
+      item.appendChild(canvas);
+      const label = document.createElement('div');
+      label.className = 'test-label';
+      label.textContent = 'Dynamically added';
+      item.appendChild(label);
+      container.appendChild(item);
+      drawTestPattern(canvas.id, 'Dynamic QR');
+    });
+  </script>
+</body>
+</html>
